@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Local AI Text Detector · Levity Code</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/style.css" />
+  <header class="site-header">
+    <nav class="site-navigation" aria-label="Site navigation">
+      <a
+        class="wordmark"
+        href="https://levitycode.com/"
+        aria-label="Levity Code home"
+      >
+        <span class="wordmark-brace" aria-hidden="true">{</span> Levity
+        <span class="wordmark-brace" aria-hidden="true">}</span> Code
+      </a>
+
+      <div class="site-actions">
+        <div class="social-links">
+          <a
+            href="https://twitter.com/AhmedAlaa23"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Follow me on Twitter"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z"
+              />
+            </svg>
+          </a>
+          <a
+            href="https://github.com/AhmedShura"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Follow me on GitHub"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+              />
+            </svg>
+          </a>
+        </div>
+        <button
+          type="button"
+          id="theme-toggle"
+          aria-label="Switch to dark mode"
+          hidden
+        >
+          <svg class="sun" viewBox="0 0 256 256" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M120 40V16a8 8 0 0 1 16 0v24a8 8 0 0 1-16 0m72 88a64 64 0 1 1-64-64a64.07 64.07 0 0 1 64 64m-16 0a48 48 0 1 0-48 48a48.05 48.05 0 0 0 48-48M58.34 69.66a8 8 0 0 0 11.32-11.32l-16-16a8 8 0 0 0-11.32 11.32Zm0 116.68l-16 16a8 8 0 0 0 11.32 11.32l16-16a8 8 0 0 0-11.32-11.32M192 72a8 8 0 0 0 5.66-2.34l16-16a8 8 0 0 0-11.32-11.32l-16 16A8 8 0 0 0 192 72m5.66 114.34a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32-11.32ZM48 128a8 8 0 0 0-8-8H16a8 8 0 0 0 0 16h24a8 8 0 0 0 8-8m80 80a8 8 0 0 0-8 8v24a8 8 0 0 0 16 0v-24a8 8 0 0 0-8-8m112-88h-24a8 8 0 0 0 0 16h24a8 8 0 0 0 0-16"
+            />
+          </svg>
+          <svg class="moon" viewBox="0 0 512 512" aria-hidden="true">
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="32"
+              d="M160 136c0-30.62 4.51-61.61 16-88C99.57 81.27 48 159.32 48 248c0 119.29 96.71 216 216 216c88.68 0 166.73-51.57 200-128c-26.39 11.49-57.38 16-88 16c-119.29 0-216-96.71-216-216"
+            />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <h1>Local AI Text Detector</h1>
+    <p>Check English text for signs of AI writing.</p>
+    <div id="simulation" hidden>
+      <strong>Download simulation</strong>
+      <label
+        ><input id="cached" type="checkbox" /> Model already downloaded</label
+      >
+      <label
+        ><input id="interrupt" type="checkbox" /> Fail next download at
+        45%</label
+      >
+      <span id="simulationHint" hidden
+        >Real analysis requires a cached model. Download it in normal mode
+        first.</span
+      >
+      <a href="/">Exit simulation</a>
+    </div>
+    <div class="layout">
+      <div class="editor-column">
+        <section>
+          <nav>
+            <div class="editor-heading">
+              <strong id="title">Your text</strong>
+              <span id="privacy">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <rect x="4" y="10" width="16" height="11" rx="2" />
+                  <path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3" />
+                </svg>
+                Your text never leaves your device.
+              </span>
+            </div>
+            <button id="clear">Clear</button>
+          </nav>
+          <div class="editor">
+            <div id="marked" hidden aria-hidden="true"></div>
+            <textarea
+              aria-label="Your text"
+              aria-describedby="privacy count limitNotice languageNotice guidance"
+              spellcheck="false"
+              placeholder="Type or paste your text here…"
+            ></textarea>
+          </div>
+          <footer>
+            <div id="counter">
+              <span id="count"></span>
+              <div id="limitNotice" role="status"></div>
+              <div id="languageNotice" role="status"></div>
+            </div>
+            <button class="primary" id="run">Analyze</button>
+          </footer>
+        </section>
+        <button id="sample">Try a sample</button>
+      </div>
+      <aside>
+        <strong>Overall result</strong>
+        <div class="meter">
+          <div class="reading" aria-live="polite" aria-atomic="true">
+            <span id="result">—</span>
+            <span class="caption">AI score</span>
+          </div>
+        </div>
+        <div role="status" id="status"></div>
+        <div id="tracking" hidden>
+          <progress max="100" aria-label="Analysis progress"></progress>
+          <div id="phases" hidden>
+            <div>
+              <span>Document</span><strong id="documentProgress"></strong>
+            </div>
+            <div>
+              <span id="sentenceLabel">Sentences</span
+              ><strong id="sentenceProgress"></strong>
+            </div>
+          </div>
+        </div>
+        <div id="guidance" hidden>
+          Short texts have low confidence. Aim for at least 100 words.
+        </div>
+        <div id="activity" hidden>
+          <div id="counts"></div>
+          <details id="scores" hidden>
+            <summary>Sentence AI scores</summary>
+            <ol
+              id="sentences"
+              aria-label="Individual sentence scores"
+              tabindex="0"
+            ></ol>
+          </details>
+        </div>
+        <hr />
+        <strong>Sentence highlights</strong>
+        <div class="scale"></div>
+        <div class="labels">
+          <span>More human-like</span><span>More AI-like</span>
+        </div>
+      </aside>
+    </div>
+    <div class="note">
+      <p>
+        The overall score uses the full text. Each sentence gets a separate
+        score for highlighting.
+      </p>
+      <p>
+        Scores can be wrong, especially for short sentences. They can’t
+        establish who wrote a text.
+      </p>
+      <p class="model">
+        Model ·
+        <a
+          href="https://huggingface.co/hbhanushali/fakespot-ai-detector-onnx"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Fakespot AI Detector on Hugging Face</a
+        >
+      </p>
+    </div>
+  </main>
+  <dialog aria-labelledby="question">
+    <h2 id="question">Download for on-device analysis?</h2>
+    <p>
+      Your browser downloads
+      <a
+        href="https://huggingface.co/hbhanushali/fakespot-ai-detector-onnx"
+        target="_blank"
+        rel="noopener noreferrer"
+        >the model</a
+      >
+      to analyze your text on this device. Your text is never sent to a server.
+    </p>
+    <p>
+      <strong>One-time download · About 125&nbsp;MB</strong><br />
+      Saved in this browser for next time.
+    </p>
+    <form method="dialog">
+      <button autofocus>Cancel</button
+      ><button value="yes" class="primary">Download & analyze</button>
+    </form>
+  </dialog>
+  <script type="module" src="/main.js"></script>
+</html>
