@@ -40,6 +40,13 @@ async function load(consent) {
     return request(url, options)
   }
   postMessage({ modelProgress: 0 })
+  // Production ships the same runtime compressed to fit the static asset limit.
+  if (import.meta.env.PROD) {
+    const response = await fetch(wasm + '.gz')
+    if (!response.ok) throw Error('Unable to load the local runtime.')
+    const bytes = response.body.pipeThrough(new DecompressionStream('gzip'))
+    env.backends.onnx.wasm.wasmBinary = await new Response(bytes).arrayBuffer()
+  }
   let last = -1
   detector = await pipeline('text-classification', model, {
     dtype: 'q8',

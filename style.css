@@ -23,24 +23,25 @@
 }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --surface: light-dark(white, #2d2d30);
   --background: light-dark(#f5f5f5, #1e1e1e);
   --heading: light-dark(#0f1219, #fff);
-  --text: light-dark(#222939, #f2f2f4);
+  --text: light-dark(#222939, #e6edf3);
   --muted: light-dark(#525252, #c4cbd2);
   --line: light-dark(#d9dfe7, #525252);
   --accent: #00aeae;
-  --accent-text: light-dark(#005757, #80d3cd);
+  --accent-text: light-dark(#005757, var(--accent));
+  --card-text: light-dark(#152e29, #f2f2f4);
+  --card-muted: light-dark(#526d65, #d1d2d7);
+  --button-background: #006767;
+  --font-size-body: 16px;
+  --leading-body: 1.55;
 
   background: var(--background);
   color: var(--text);
   font-family: Atkinson, sans-serif;
   line-height: 1.7;
-}
-
-:root[data-theme='light'] {
-  color-scheme: light;
 }
 
 :root[data-theme='dark'] {
@@ -135,9 +136,9 @@ button:focus-visible {
 body {
   margin: 0;
   background: var(--background);
-  color: light-dark(#152e29, #f2f2f4);
-  font-size: 16px;
-  line-height: 1.55;
+  color: var(--text);
+  font-size: var(--font-size-body);
+  line-height: var(--leading-body);
 }
 main {
   width: min(1060px, 92%);
@@ -177,7 +178,7 @@ h1 {
   margin: 0;
 }
 p {
-  color: light-dark(#60716d, #b7b9bf);
+  color: var(--muted);
   margin: 10px 0 30px;
 }
 .layout {
@@ -188,6 +189,7 @@ p {
 section,
 aside,
 dialog {
+  color: var(--card-text);
   background: var(--surface);
   border: 1px solid light-dark(#dae3de, #48484d);
   border-radius: 18px;
@@ -232,7 +234,7 @@ section nav {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: light-dark(#526d65, #b7b9bf);
+  color: var(--card-muted);
   font-size: 13px;
 }
 #privacy svg {
@@ -254,13 +256,13 @@ section:has(textarea[aria-invalid='true']) #languageNotice,
 footer {
   flex-wrap: wrap;
   border-top: 1px solid light-dark(#e6ebe9, #3c3c40);
-  color: light-dark(#677772, #b7b9bf);
+  color: var(--card-muted);
   font-size: 14px;
 }
 button {
   border: none;
   background: none;
-  color: light-dark(#096453, #80d3cd);
+  color: var(--accent-text);
   font-family: inherit;
   font-size: 14px;
   font-weight: 600;
@@ -273,7 +275,7 @@ button:hover {
 }
 .primary {
   padding: 13px 26px;
-  background: light-dark(#105c50, #116e6b);
+  background: var(--button-background);
   color: white;
   font-size: 16px;
 }
@@ -427,12 +429,15 @@ hr {
   border-radius: 10px;
   margin: 14px 0 5px;
 }
-.labels,
-.note p {
-  color: light-dark(#647570, #b7b9bf);
+.labels {
+  color: var(--card-muted);
   font-size: 14px;
 }
-.model a,
+.note p {
+  color: var(--muted);
+  font-size: 14px;
+}
+.project-links a,
 dialog a {
   color: var(--accent-text);
   text-underline-offset: 3px;
@@ -441,8 +446,12 @@ dialog a {
   margin: 4px 0;
   text-wrap: pretty;
 }
-.note .model {
+.note .project-links {
+  font-size: 13px;
   margin-top: 10px;
+}
+.project-links span {
+  margin-inline: 6px;
 }
 .note {
   text-align: center;
@@ -450,7 +459,6 @@ dialog a {
 }
 dialog {
   max-width: min(430px, 92vw);
-  color: inherit;
 }
 dialog::backdrop {
   background: light-dark(#0d28246b, #0008);
@@ -534,7 +542,7 @@ form {
 #sentences li::before {
   counter-increment: sentence;
   content: counter(sentence) '.';
-  color: light-dark(#60716d, #b7b9bf);
+  color: light-dark(#60716d, var(--card-muted));
 }
 #sentences strong {
   color: var(--heading);
@@ -616,6 +624,6 @@ form {
 #guidance {
   text-align: center;
   font-size: 14px;
-  color: light-dark(#647570, #b7b9bf);
+  color: var(--muted);
   margin-top: 10px;
 }
