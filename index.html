@@ -2,7 +2,68 @@
 <html lang="en">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Local AI Text Detector · Levity Code</title>
+  <title>Local AI Text Detector – Free &amp; Private, In Your Browser</title>
+  <meta
+    name="description"
+    content="Check up to 5,000 words for AI writing directly in your browser. No installation, no sign-up, and no text uploads. Get sentence-level AI scores."
+  />
+  <link rel="canonical" href="https://local-ai-text-detector.levitycode.com/" />
+
+  <meta property="og:site_name" content="Levity Code" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://local-ai-text-detector.levitycode.com/" />
+  <meta
+    property="og:title"
+    content="Local AI Text Detector – Free &amp; Private, In Your Browser"
+  />
+  <meta
+    property="og:description"
+    content="Check text for AI writing directly in your browser. No installation, no sign-up, and no text uploads."
+  />
+  <meta
+    property="og:image"
+    content="https://local-ai-text-detector.levitycode.com/og-image.png"
+  />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta
+    property="og:image:alt"
+    content="Local AI Text Detector highlights sentences in a sample and shows a 2% AI score. It runs free in your browser without uploading text."
+  />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@AhmedAlaa23" />
+  <meta
+    name="twitter:title"
+    content="Local AI Text Detector – Free &amp; Private, In Your Browser"
+  />
+  <meta
+    name="twitter:description"
+    content="Check text for AI writing directly in your browser. No installation, no sign-up, and no text uploads."
+  />
+  <meta
+    name="twitter:image"
+    content="https://local-ai-text-detector.levitycode.com/og-image.png"
+  />
+  <meta
+    name="twitter:image:alt"
+    content="Local AI Text Detector highlights sentences in a sample and shows a 2% AI score. It runs free in your browser without uploading text."
+  />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Local AI Text Detector",
+      "url": "https://local-ai-text-detector.levitycode.com/",
+      "description": "Check up to 5,000 words for AI writing directly in your browser. No installation, no sign-up, and no text uploads. Get sentence-level AI scores.",
+      "applicationCategory": "UtilitiesApplication",
+      "isAccessibleForFree": true,
+      "browserRequirements": "Requires JavaScript and WebAssembly."
+    }
+  </script>
+
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <script src="/theme.js"></script>
   <link rel="stylesheet" href="/style.css" />
@@ -74,7 +135,10 @@
   </header>
   <main>
     <h1>Local AI Text Detector</h1>
-    <p>Check English text for signs of AI writing.</p>
+    <p>
+      Check English text for signs of AI writing directly in your browser.
+      Free, private, and no sign-up required.
+    </p>
     <div id="simulation" hidden>
       <strong>Download simulation</strong>
       <label
@@ -186,6 +250,45 @@
         Scores can be wrong, especially for short sentences. They can’t
         establish who wrote a text.
       </p>
+    </div>
+    <details class="how-it-works">
+      <summary><h2>How it works</h2></summary>
+      <h3>How does this AI detector work?</h3>
+      <p>
+        Local AI Text Detector uses the Fakespot AI Detector model to check
+        English text for patterns associated with AI writing. The model runs
+        in your browser using WebAssembly and gives you an overall AI score
+        and individual sentence highlights.
+      </p>
+      <h3>Does my text leave my device?</h3>
+      <p>
+        No. Your browser downloads the detection model and analyzes your
+        text on your device. Your text is never uploaded to a server.
+      </p>
+      <h3>Is this AI detector free?</h3>
+      <p>
+        Yes. You can analyze text for free without creating an account,
+        installing software or providing an API key.
+      </p>
+      <h3>Why do I need to download a model?</h3>
+      <p>
+        Your browser downloads the model (about 125 MB) so it can analyze
+        text locally. It saves the model in its cache for future use.
+        If the browser clears those files, you’ll need to download it again.
+      </p>
+      <h3>How accurate is AI text detection?</h3>
+      <p>
+        AI detectors can flag human writing as AI-generated and miss text
+        written by AI. Short passages are especially difficult to evaluate.
+        A score can’t prove who wrote a text.
+      </p>
+      <h3>What languages and text lengths are supported?</h3>
+      <p>
+        The detector supports English text up to 5,000 words per analysis.
+        We recommend at least 100 words for more reliable results.
+      </p>
+    </details>
+    <div class="note">
       <p class="project-links">
         <a
           href="https://huggingface.co/hbhanushali/fakespot-ai-detector-onnx"

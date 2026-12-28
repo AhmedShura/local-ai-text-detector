@@ -170,6 +170,7 @@ aside > strong,
 h1,
 main > p {
   text-align: center;
+  text-wrap: balance;
 }
 h1 {
   text-wrap: balance;
@@ -448,7 +449,6 @@ dialog a {
 }
 .note .project-links {
   font-size: 13px;
-  margin-top: 10px;
 }
 .project-links span {
   margin-inline: 6px;
@@ -456,6 +456,49 @@ dialog a {
 .note {
   text-align: center;
   margin-top: 22px;
+}
+.how-it-works {
+  max-width: 720px;
+  margin: 28px auto 0;
+  border-block: 1px solid var(--line);
+}
+.how-it-works h2 {
+  font-size: 20px;
+}
+.how-it-works h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+.how-it-works summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+}
+.how-it-works summary::-webkit-details-marker {
+  display: none;
+}
+.how-it-works summary::after {
+  content: '';
+  flex: 0 0 14px;
+  height: 14px;
+  background:
+    linear-gradient(var(--accent-text) 0 0) center / 100% 2px no-repeat,
+    linear-gradient(var(--accent-text) 0 0) center / 2px 100% no-repeat;
+}
+.how-it-works[open] summary::after {
+  background-size: 100% 2px, 0 0;
+}
+.how-it-works summary:hover {
+  color: var(--accent-text);
+}
+.how-it-works p {
+  margin: 0 0 16px;
+  max-width: 66ch;
 }
 dialog {
   max-width: min(430px, 92vw);
